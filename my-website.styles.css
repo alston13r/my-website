@@ -1,0 +1,51 @@
+/* /Components/Center.razor.rz.scp.css */
+/* CSS for Center component */
+div.row[b-rkr9feoqc7] {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+div.column[b-rkr9feoqc7] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* /Components/Footer.razor.rz.scp.css */
+/* CSS for Footer component */
+div.col[b-0tkc6a8393] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+div.row[b-0tkc6a8393] {
+    display: flex;
+    flex-direction: row;
+}
+/* /Components/NavMenu.razor.rz.scp.css */
+/* CSS for NavMenu component */
+nav[b-afhy9gakrj] {
+    padding: 20px;
+    background-color: #eee;
+}
+/* /Components/ResizableIframe.razor.rz.scp.css */
+/* CSS for ResizableIframe component */
+.iframe-wrapper[b-4b3cqhu7nw] {
+    width: 1000px;
+    height: 800px;
+    resize: both;
+    overflow: hidden;
+    padding: 12px;
+    border: 1px solid #ccc;
+    background: #f3f3f3;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+iframe[b-4b3cqhu7nw] {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
