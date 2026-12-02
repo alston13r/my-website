@@ -1,0 +1,10 @@
+﻿<div class="iframe-wrapper">
+	@if (Source is not null)
+	{
+		<iframe src="@Source"></iframe>
+	}
+</div>
+
+@code{
+	[Parameter] public string? Source { get; set; }
+}
