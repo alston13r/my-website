@@ -1,18 +1,18 @@
 {
   "private": true,
-  "scripts": {
-	  "clean:bin": "node -e \"fs.rmSync('bin', { recursive: true, force: true })\"",
-	  "clean:obj": "node -e \"fs.rmSync('obj', { recursive: true, force: true })\"",
-	  "clean:build": "node -e \"fs.rmSync('release', { recursive: true, force: true })\"",
-	  "clean": "npm run clean:bin && npm run clean:obj && npm run clean:build",
+	"scripts": {
+		"clean:bin": "node -e \"fs.rmSync('bin', { recursive: true, force: true })\"",
+		"clean:obj": "node -e \"fs.rmSync('obj', { recursive: true, force: true })\"",
+		"clean:build": "node -e \"fs.rmSync('release', { recursive: true, force: true })\"",
+		"clean": "npm run clean:bin && npm run clean:obj && npm run clean:build",
 
-	  "build:gh": "npm run clean:build && npm run publish && npm run prepare:gh",
-	  "prepare:gh": "node -e \"const p = 'release/wwwroot'; const file = fs.readFileSync(p+'/index.html', 'utf8'); fs.writeFileSync(p+'/404.html', file); fs.writeFileSync(p+'/CNAME', 'alston13r.com');\"",
-	  
-	  "preview": "npm run build:gh && dotnet-serve -d release\\wwwroot -o",
-	  "publish": "dotnet publish my-website.csproj -c Release -o release",
-	  "deploy": "npm run build:gh && npx gh-pages -d release/wwwroot -t && npm run clean:build"
-  },
+		"build:gh": "npm run clean:build && npm run publish && npm run prepare:gh",
+		"prepare:gh": "node -e \"const p = 'release/wwwroot'; const file = fs.readFileSync(p+'/index.html', 'utf8'); fs.writeFileSync(p+'/404.html', file);\"",
+
+		"preview": "npm run build:gh && dotnet-serve -d release\\wwwroot -o",
+		"publish": "dotnet publish my-website.csproj -c Release -o release",
+		"deploy": "npm run build:gh && npx gh-pages -d release/wwwroot -t && npm run clean:build"
+	},
   "devDependencies": {
 	"gh-pages": "^6.3.0"
   }
