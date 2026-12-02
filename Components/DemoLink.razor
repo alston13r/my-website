@@ -1,21 +1,19 @@
 ﻿<p>
-	@Title:
-	@if (Demo.Length > 0)
+	@Work.Name:
+	@if (Work.HasDemo)
 	{
-		<NavLink href="@($"/demo/{Demo}")">Live Demo</NavLink>
+		<NavLink href="@($"/demo/{Work.Demo}")">Live Demo</NavLink>
 	}
-	@if (Demo.Length > 0 && Repo.Length > 0)
+	@if (Work.HasDemo && Work.HasRepo)
 	{
 		@(" - ")
 	}
-	@if (Repo.Length > 0)
+	@if (Work.HasRepo)
 	{
-		<a href="@Repo" target="_blank">Repo</a>
+		<a href="@Work.RepoLink" target="_blank">Repo</a>
 	}
 </p>
 
 @code {
-	[Parameter] public string Title { get; set; } = "not set";
-	[Parameter] public string Demo { get; set; } = "";
-	[Parameter] public string Repo { get => field.Length > 0 ? $"https://github.com/alston13r/{field}" : ""; set; } = "";
+	[Parameter] public DemoConstants.WorkContainer Work { get; set; } = default!;
 }
