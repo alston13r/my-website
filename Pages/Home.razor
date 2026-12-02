@@ -1,0 +1,27 @@
+﻿@page "/"
+
+<PageTitle>My Website</PageTitle>
+
+<h1>Welcome to my site!</h1>
+
+<p>Check out some of the stuff I've made...</p>
+
+<ul>
+	@foreach (var link in AllLinks)
+	{
+		<li><WorkLink Title="@link.name" Demo="@link.demo" Repo="@link.repo" /></li>
+	}
+</ul>
+
+@code {
+
+	public record LinkInfo(string name, string? demo, string? repo);
+	public LinkInfo[] AllLinks = [
+		new("Todo app", "todo", "todo"),
+		new("Hex color picker clone", "color-picker", "color-picker"),
+		new("Notepad", "notepad", "notepad"),
+		new("Learning SQL", "sql-tutorial", "sql-tutorial"),
+		new("Learning NEAT", "", "neat"),
+		new("Learning 3D graphics", "", "3d"),
+	];
+}

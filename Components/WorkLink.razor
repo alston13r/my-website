@@ -1,0 +1,21 @@
+﻿<p>
+	@Title:
+	@if (Demo.Length > 0)
+	{
+		<a href="@Demo" target="_blank">Demo</a>
+	}
+	@if (Demo.Length > 0 && Repo.Length > 0)
+	{
+		@(" - ")
+	}
+	@if (Repo.Length > 0)
+	{
+		<a href="@Repo" target="_blank">Repo</a>
+	}
+</p>
+
+@code {
+	[Parameter] public string Title { get; set; } = "not set";
+	[Parameter] public string Demo { get => field.Length > 0 ? $"https://alston13r.github.io/{field}/" : ""; set; } = "";
+	[Parameter] public string Repo { get => field.Length > 0 ? $"https://github.com/alston13r/{field}" : ""; set; } = "";
+}
