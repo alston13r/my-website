@@ -2,7 +2,8 @@
 	@Title:
 	@if (Demo.Length > 0)
 	{
-		<a href="@Demo" target="_blank">Demo</a>
+		<NavLink href="@($"/demo/{Demo}")">demo</NavLink>
+		@* <a href="@Demo" target="_blank">Demo</a> *@
 	}
 	@if (Demo.Length > 0 && Repo.Length > 0)
 	{
@@ -16,6 +17,7 @@
 
 @code {
 	[Parameter] public string Title { get; set; } = "not set";
-	[Parameter] public string Demo { get => field.Length > 0 ? $"https://alston13r.github.io/{field}/" : ""; set; } = "";
+	[Parameter] public string Demo { get; set; } = "";
+	// [Parameter] public string Demo { get => field.Length > 0 ? $"https:alston13r.github.io/{field}/" : ""; set; } = "";
 	[Parameter] public string Repo { get => field.Length > 0 ? $"https://github.com/alston13r/{field}" : ""; set; } = "";
 }

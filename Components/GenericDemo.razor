@@ -9,18 +9,18 @@ else
 {
 	<PageTitle>Demo - @DemoName</PageTitle>
 
-	<ResizableIframe Source="https://alston13r.github.io/sql-tutorial/" />
+	<ResizableIframe Source="@($"https://alston13r.github.io/{DemoName}/")" />
 }
 
 @code {
 
 	[Parameter] public string DemoName { get; set; } = string.Empty;
 	private bool IsValid;
-	private readonly string[] _validDemos = ["sql-tutorial"];
+	// private readonly string[] _validDemos = ["sql-tutorial"];
 
 	protected override void OnParametersSet()
 	{
-		IsValid = _validDemos.Contains(DemoName);
+		IsValid = DemoConstants.DemoURLs.Contains(DemoName);
 		if (!IsValid) Nav.NavigateTo("/not-found");
 	}
 }
