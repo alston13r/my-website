@@ -1,0 +1,9 @@
+﻿<div class="@FlowDirection.ToString().ToLower()">
+	@ChildContent
+</div>
+
+@code {
+	public enum Direction { Row, Column }
+	[Parameter] public Direction FlowDirection { get; set; } = Direction.Row;
+	[Parameter] public RenderFragment? ChildContent { get; set; }
+}
