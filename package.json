@@ -7,7 +7,7 @@
 	  "clean": "npm run clean:bin && npm run clean:obj && npm run clean:build",
 
 	  "build:gh": "npm run clean:build && npm run publish && npm run prepare:gh",
-	  "prepare:gh": "node -e \"const p = 'release/wwwroot'; const file = fs.readFileSync(p+'/index.html', 'utf8'); fs.writeFileSync(p+'/404.html', file); fs.writeFileSync('release/CNAME', 'alston13r.com');\"",
+	  "prepare:gh": "node -e \"const p = 'release/wwwroot'; const file = fs.readFileSync(p+'/index.html', 'utf8'); fs.writeFileSync(p+'/404.html', file); fs.writeFileSync(p+'/CNAME', 'alston13r.com');\"",
 	  
 	  "preview": "npm run build:gh && dotnet-serve -d release\\wwwroot -o",
 	  "publish": "dotnet publish -c Release -o release",
