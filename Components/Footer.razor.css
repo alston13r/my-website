@@ -1,0 +1,6 @@
+/* CSS for Footer component */
+footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 1000;
+}
