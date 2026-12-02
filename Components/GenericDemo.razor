@@ -1,0 +1,26 @@
+﻿@page "/demo/{DemoName}"
+@inject NavigationManager Nav
+
+@if (!IsValid)
+{
+	<PageTitle>Invalid demo...</PageTitle>
+}
+else
+{
+	<PageTitle>Demo - @DemoName</PageTitle>
+
+	<ResizableIframe Source="https://alston13r.github.io/sql-tutorial/" />
+}
+
+@code {
+
+	[Parameter] public string DemoName { get; set; } = string.Empty;
+	private bool IsValid;
+	private readonly string[] _validDemos = ["sql-tutorial"];
+
+	protected override void OnParametersSet()
+	{
+		IsValid = _validDemos.Contains(DemoName);
+		if (!IsValid) Nav.NavigateTo("/not-found");
+	}
+}
