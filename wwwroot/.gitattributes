@@ -1,0 +1,5 @@
+* text=auto
+*.js binary
+*.wasm binary
+*.dat binary
+*.json binary
