@@ -7,10 +7,10 @@
 	  "clean": "npm run clean:bin && npm run clean:obj && npm run clean:build",
 
 	  "build:gh": "npm run clean:build && npm run publish && npm run prepare:gh",
-	  "prepare:gh": "node -e \"const p = 'release/wwwroot'; const file = fs.readFileSync(p+'/index.html', 'utf8').replace('<base href=\\\"/\\\" />','<base href=\\\"/my-website/\\\" />'); fs.writeFileSync(p+'/index.html', file); fs.writeFileSync(p+'/404.html', file); fs.writeFileSync(p+'/.nojekyll', '');\"",
+	  "prepare:gh": "node -e \"const p = 'release/wwwroot'; const file = fs.readFileSync(p+'/index.html', 'utf8'); fs.writeFileSync(p+'/404.html', file); fs.writeFileSync(p+'/.nojekyll', '');\"",
 	  
-	  "preview": "npm run build:gh && dotnet-serve -d release\\wwwroot --path-base my-website -o",
-	  "publish": "dotnet publish -c Release -o release -p:BaseHref=/my-website/",
+	  "preview": "npm run build:gh && dotnet-serve -d release\\wwwroot -o",
+	  "publish": "dotnet publish -c Release -o release",
 	  "deploy": "npm run build:gh && npx gh-pages -d release/wwwroot -t && npm run clean"
   },
   "devDependencies": {
