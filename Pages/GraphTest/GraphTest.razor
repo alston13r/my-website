@@ -38,8 +38,8 @@
 	private async Task MouseMove(MouseEventArgs e)
 	{
 		if (!dragging) return;
-		InputTop = e.ClientY - oy;
-		InputLeft = e.ClientX - ox;
+		InputLeft = e.PageX - ox;
+		InputTop = e.PageY - oy;
 		// Console.WriteLine(e.ClientX.ToString() + " " + e.OffsetX.ToString());
 	}
 
