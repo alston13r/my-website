@@ -1,4 +1,4 @@
-﻿<div class="drag-container" style=@($"left: {InputLeft}px; top: {InputTop}px;") @onmouseout="MouseOut">
+﻿<div class="drag-container" style=@($"left: {InputLeft}px; top: {InputTop}px; --bg-color: {AccentColor}; --fg-color: {TextColor};") @onmouseout="MouseOut">
 	<div class="drag-container-bar" @onmousedown="MouseDown" @onmousemove="MouseMove" @onmouseup="MouseUp">
 		@Title
 	</div>
@@ -9,6 +9,8 @@
 
 @code {
 
+	[Parameter] public string AccentColor { get; set; } = "#ddd";
+	[Parameter] public string TextColor { get; set; } = "black";
 	[Parameter] public string Title { get; set; } = "Title";
 	[Parameter] public RenderFragment? ChildContent { get; set; }
 
