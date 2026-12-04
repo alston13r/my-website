@@ -47,8 +47,8 @@
 	private double oy = 0.0;
 	private bool dragging { get; set; } = false;
 
-	private double InputTop { get; set; } = 20.0;
-	private double InputLeft { get; set; } = 30.0;
+	private double InputTop { get; set => field = value < 0 ? 0 : value; } = 20.0;
+	private double InputLeft { get; set => field = value < 0 ? 0 : value; } = 30.0;
 	private string InputText { get; set; } = "hello";
 
 }
