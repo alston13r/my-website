@@ -1,17 +1,19 @@
 /* CSS for DragContainer component */
 div.drag-container {
     position: absolute;
+    border: solid #ddd 4px;
+    border-radius: 10px;
 }
 
 div.drag-container-bar {
-    padding: 10px;
+    padding: 2px 10px 4px 10px;
     background-color: #ddd;
     user-select: none;
     cursor: move;
 }
 
 div.drag-container-content {
-    padding: 10px;
+    padding: 3px;
     background-color: #eee;
-    user-select: none;
+    border-radius: 0 0 6px 6px;
 }

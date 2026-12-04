@@ -2,49 +2,10 @@
 
 <PageTitle>Graph Test</PageTitle>
 
-<DragContainer>
-	aasssdddfff
+<DragContainer Title="My Title">
+	<div style="padding: 20px; background-color: #777;">asdf</div>
 </DragContainer>
 
-<h3>GraphTest</h3>
-
-<input type="text" @bind="InputTop" @bind:event="oninput" />
-<input type="text" @bind="InputLeft" @bind:event="oninput" />
-<input type="text" @bind="InputText" @bind:event="oninput" />
-
 @code {
-
-	private async Task MouseDown(MouseEventArgs e)
-	{
-		dragging = true;
-		ox = e.OffsetX;
-		oy = e.OffsetY;
-	}
-
-	private async Task MouseUp(MouseEventArgs e)
-	{
-		dragging = false;
-	}
-
-	private async Task MouseOut(MouseEventArgs e)
-	{
-		dragging = false;
-	}
-
-	private async Task MouseMove(MouseEventArgs e)
-	{
-		if (!dragging) return;
-		InputLeft = e.PageX - ox;
-		InputTop = e.PageY - oy;
-		// Console.WriteLine(e.ClientX.ToString() + " " + e.OffsetX.ToString());
-	}
-
-	private double ox = 0.0;
-	private double oy = 0.0;
-	private bool dragging { get; set; } = false;
-
-	private double InputTop { get; set => field = value < 0 ? 0 : value; } = 20.0;
-	private double InputLeft { get; set => field = value < 0 ? 0 : value; } = 30.0;
-	private string InputText { get; set; } = "hello";
 
 }

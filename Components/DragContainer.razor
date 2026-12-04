@@ -1,18 +1,16 @@
 ﻿<div class="drag-container" style=@($"left: {InputLeft}px; top: {InputTop}px;") @onmouseout="MouseOut">
 	<div class="drag-container-bar" @onmousedown="MouseDown" @onmousemove="MouseMove" @onmouseup="MouseUp">
-		@InputTop, @InputLeft
+		@Title
 	</div>
-	<div class="drag-container-content" style="width: 200px; height: 100px;">
-
-		   
+	<div class="drag-container-content">
 		@ChildContent
 	</div>
 </div>
 
 @code {
 
-	 [Parameter]
-    public RenderFragment? ChildContent { get; set; }
+	[Parameter] public string Title { get; set; } = "Title";
+	[Parameter] public RenderFragment? ChildContent { get; set; }
 
 	private async Task MouseDown(MouseEventArgs e)
 	{
