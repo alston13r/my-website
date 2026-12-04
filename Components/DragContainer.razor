@@ -29,6 +29,9 @@
 	private async Task MouseOut(MouseEventArgs e)
 	{
 		dragging = false;
+		// if (!dragging) return;
+		// InputLeft = e.PageX - ox;
+		// InputTop = e.PageY - oy;
 	}
 
 	private async Task MouseMove(MouseEventArgs e)
