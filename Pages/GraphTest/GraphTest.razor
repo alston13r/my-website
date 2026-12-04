@@ -2,8 +2,53 @@
 
 <PageTitle>Graph Test</PageTitle>
 
+<div class="drag-container" style=@($"left: {InputLeft}px; top: {InputTop}px;") @onmouseout="MouseOut">
+	<div class="drag-container-bar" @onmousedown="MouseDown" @onmousemove="MouseMove" @onmouseup="MouseUp">
+		@InputTop, @InputLeft
+	</div>
+	<div class="drag-container-content" style="width: 200px; height: 100px;">Hello!</div>
+</div>
+
+
 <h3>GraphTest</h3>
 
+<input type="text" @bind="InputTop" @bind:event="oninput" />
+<input type="text" @bind="InputLeft" @bind:event="oninput" />
+<input type="text" @bind="InputText" @bind:event="oninput" />
+
 @code {
+
+	private async Task MouseDown(MouseEventArgs e)
+	{
+		dragging = true;
+		ox = e.OffsetX;
+		oy = e.OffsetY;
+	}
+
+	private async Task MouseUp(MouseEventArgs e)
+	{
+		dragging = false;
+	}
+
+	private async Task MouseOut(MouseEventArgs e)
+	{
+		dragging = false;
+	}
+
+	private async Task MouseMove(MouseEventArgs e)
+	{
+		if (!dragging) return;
+		InputTop = e.ClientY - oy;
+		InputLeft = e.ClientX - ox;
+		// Console.WriteLine(e.ClientX.ToString() + " " + e.OffsetX.ToString());
+	}
+
+	private double ox = 0.0;
+	private double oy = 0.0;
+	private bool dragging { get; set; } = false;
+
+	private double InputTop { get; set; } = 20.0;
+	private double InputLeft { get; set; } = 30.0;
+	private string InputText { get; set; } = "hello";
 
 }
