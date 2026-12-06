@@ -2,7 +2,7 @@ html,
 body {
     margin: 0;
     padding: 0;
-    font-family: consolas;
+    font-family: Consolas, Menlo, Monaco, "Liberation Mono", "Courier New", monospace;
 }
 
 div.container {
