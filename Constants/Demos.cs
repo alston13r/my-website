@@ -14,7 +14,7 @@ public static class DemoConstants
         public bool HasRepo => !string.IsNullOrWhiteSpace(Repo);
 
         public string? DemoLink => HasDemo ? $"https://alston13r.github.io/{Demo}/" : null;
-        public string? RepoLink => HasRepo ? $"https:github.com/alston13r/{Repo}" : null;
+        public string? RepoLink => HasRepo ? $"https://github.com/alston13r/{Repo}" : null;
 
     }
 
