@@ -11,6 +11,27 @@ div.column[b-rkr9feoqc7] {
     flex-direction: column;
     justify-content: center;
 }
+/* /Components/DragContainer.razor.rz.scp.css */
+/* CSS for DragContainer component */
+div.drag-container[b-4b0klxo5at] {
+    position: absolute;
+    border: solid var(--bg-color) 4px;
+    border-radius: 10px;
+}
+
+div.drag-container-bar[b-4b0klxo5at] {
+    padding: 2px 10px 4px 10px;
+    background-color: var(--bg-color);
+    color: var(--fg-color);
+    user-select: none;
+    cursor: move;
+}
+
+div.drag-container-content[b-4b0klxo5at] {
+    padding: 3px;
+    background-color: #eee;
+    border-radius: 0 0 6px 6px;
+}
 /* /Components/Footer.razor.rz.scp.css */
 /* CSS for Footer component */
 div.col[b-0tkc6a8393] {
@@ -28,6 +49,10 @@ div.row[b-0tkc6a8393] {
 nav[b-afhy9gakrj] {
     padding: 20px;
     background-color: #eee;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 /* /Components/ResizableIframe.razor.rz.scp.css */
 /* CSS for ResizableIframe component */
@@ -49,3 +74,5 @@ iframe[b-4b3cqhu7nw] {
     border: none;
     display: block;
 }
+/* /Pages/GraphTest/GraphTest.razor.rz.scp.css */
+/* CSS for GraphTest component */
